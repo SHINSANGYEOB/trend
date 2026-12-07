@@ -1,0 +1,11 @@
+(()=>{const days=window.REPORT_DAYS||[],h=document.querySelector('header'),t=h&&h.querySelector('h1');
+const i=days.indexOf(document.body.dataset.day);if(!t||i<0)return;
+const s=document.createElement('style');s.textContent='.dnav{display:flex;align-items:center;gap:8px}.dnav a,.dnav span{font-size:26px;line-height:1;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none}.dnav span{opacity:.3}';
+document.head.appendChild(s);
+const go=j=>{if(days[j])location.href=days[j]+'.html'};
+const btn=(j,ch,label)=>{const x=document.createElement(days[j]?'a':'span');x.textContent=ch;if(days[j]){x.href=days[j]+'.html';x.title=label+' '+days[j]}return x};
+const row=document.createElement('div');row.className='dnav';t.before(row);row.append(btn(i-1,'‹','이전'),t,btn(i+1,'›','다음'));
+addEventListener('keydown',ev=>{if(ev.altKey||ev.ctrlKey||ev.metaKey)return;if(ev.key==='ArrowLeft')go(i-1);if(ev.key==='ArrowRight')go(i+1)});
+let x0,y0;h.addEventListener('touchstart',ev=>{x0=ev.touches[0].clientX;y0=ev.touches[0].clientY},{passive:true});
+h.addEventListener('touchend',ev=>{if(x0==null)return;const p=ev.changedTouches[0],dx=p.clientX-x0,dy=p.clientY-y0;x0=null;
+if(Math.abs(dx)>=60&&Math.abs(dx)>=Math.abs(dy)*1.5)go(i+(dx<0?1:-1))},{passive:true});})();
